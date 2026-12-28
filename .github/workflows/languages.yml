@@ -1,0 +1,113 @@
+name: Generate Languages SVG
+
+on:
+  schedule:
+    - cron: "0 */12 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+        with:
+          ref: languages-output
+          fetch-depth: 0
+        continue-on-error: true
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Fetch GitHub languages & render SVG
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_USER: honestklee
+        run: |
+          node -e '
+            const fs = require("fs");
+            const colors = {
+              TypeScript: "#3178c6",
+              Rust: "#dea584",
+              Blade: "#f7523f",
+              JavaScript: "#f1e05a",
+              CSS: "#563d7c",
+              Python: "#3572A5",
+              PHP: "#4F5D95",
+              HTML: "#e34c26",
+              "C#": "#178600",
+              Vue: "#41b883"
+            };
+            (async () => {
+              const headers = {
+                Authorization: `Bearer ${process.env.GH_TOKEN}`,
+                "User-Agent": "readme-langs-generator"
+              };
+              const reposRes = await fetch(`https://api.github.com/users/${process.env.GH_USER}/repos?per_page=100&type=owner`, { headers });
+              const repos = await reposRes.json();
+              const totals = {};
+              for (const r of repos) {
+                if (r.fork) continue;
+                const lRes = await fetch(r.languages_url, { headers });
+                const langs = await lRes.json();
+                for (const [k, v] of Object.entries(langs)) {
+                  totals[k] = (totals[k] || 0) + v;
+                }
+              }
+              const entries = Object.entries(totals).sort((a, b) => b[1] - a[1]).slice(0, 5);
+              const sum = entries.reduce((a, [, v]) => a + v, 0) || 1;
+              const items = entries.map(([name, bytes]) => ({
+                name,
+                pct: (bytes / sum) * 100,
+                color: colors[name] || "#bd93f9"
+              }));
+
+              const barW = 360;
+              let x = 0;
+              const segs = items.map((it) => {
+                const w = (it.pct / 100) * barW;
+                const rect = `<rect x="${x.toFixed(1)}" y="0" width="${w.toFixed(1)}" height="10" fill="${it.color}"/>`;
+                x += w;
+                return rect;
+              }).join("");
+
+              const rows = items.map((it, i) => {
+                const col = i % 2;
+                const row = Math.floor(i / 2);
+                const cx = 34 + col * 195;
+                const cy = 128 + row * 34;
+                return `
+                  <circle cx="${cx}" cy="${cy - 4}" r="6" fill="${it.color}"/>
+                  <text x="${cx + 16}" y="${cy}" fill="#f8f8f2" font-family="Segoe UI, Arial, sans-serif" font-size="14">${it.name} ${it.pct.toFixed(2)}%</text>
+                `;
+              }).join("");
+
+              const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="430" height="235" viewBox="0 0 430 235">
+                <rect width="430" height="235" rx="12" fill="#282a36"/>
+                <text x="28" y="54" fill="#ff79c6" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="600">Most Used Languages</text>
+                <clipPath id="barClip"><rect x="28" y="80" width="374" height="10" rx="5"/></clipPath>
+                <g clip-path="url(#barClip)">
+                  <g transform="translate(28,80)">${segs}</g>
+                </g>
+                ${rows}
+              </svg>`;
+
+              fs.mkdirSync("out", { recursive: true });
+              fs.writeFileSync("out/languages.svg", svg);
+            })();
+          '
+
+      - name: Push to languages-output branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B languages-output
+          cp out/languages.svg languages.svg
+          git add languages.svg
+          git commit -m "chore: update languages.svg" || exit 0
+          git push -f origin languages-output
