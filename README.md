@@ -44,8 +44,6 @@
 
 ###
 
-<h3 align="center"> Top Languages</h3>
-
 <div align="center">
   <img
     src="https://raw.githubusercontent.com/honestklee/honestklee/languages-output/languages.svg"
