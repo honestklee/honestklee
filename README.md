@@ -44,6 +44,16 @@
 
 ###
 
+<h3 align="center"> Top Languages</h3>
+
+<div align="center">
+  <!-- Opsi 1 (paling stabil): pakai SVG hasil GitHub Actions di repo sendiri -->
+  <img src="https://raw.githubusercontent.com/honestklee/honestklee/output/github-contribution-grid-snake.svg" height="0" alt="" />
+  <img src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=honestklee&theme=dracula" height="165" alt="Top Languages" />
+</div>
+
+###
+
 <h3 align="center"> Connect With Me</h3>
 
 <div align="center">
@@ -58,9 +68,3 @@
     <img src="https://img.shields.io/static/v1?message=Instagram&logo=instagram&color=E4405F&style=for-the-badge" height="25" />
   </a>
 </div>
-
-###
-
-
-
-###
