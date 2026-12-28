@@ -47,9 +47,11 @@
 <h3 align="center"> Top Languages</h3>
 
 <div align="center">
-  <!-- Opsi 1 (paling stabil): pakai SVG hasil GitHub Actions di repo sendiri -->
-  <img src="https://raw.githubusercontent.com/honestklee/honestklee/output/github-contribution-grid-snake.svg" height="0" alt="" />
-  <img src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=honestklee&theme=dracula" height="165" alt="Top Languages" />
+  <img
+    src="https://raw.githubusercontent.com/honestklee/honestklee/languages-output/languages.svg"
+    height="195"
+    alt="Most Used Languages"
+  />
 </div>
 
 ###
