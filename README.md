@@ -44,7 +44,7 @@
 
 ###
 
-<div align="center">
+<div align="center"> Language Stats</h3>
   <img
     src="https://raw.githubusercontent.com/honestklee/honestklee/languages-output/languages.svg"
     height="195"
