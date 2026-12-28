@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="430" height="235" viewBox="0 0 430 235">
+      <rect width="430" height="235" rx="12" fill="#282a36"/>
+      <text x="28" y="54" fill="#ff79c6" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="600">Most Used Languages</text>
+      <clipPath id="barClip"><rect x="28" y="80" width="374" height="10" rx="5"/></clipPath>
+      <g clip-path="url(#barClip)">
+        <g transform="translate(28,80)"><rect x="0.0" y="0" width="277.6" height="10" fill="#3178c6"/><rect x="277.6" y="0" width="59.9" height="10" fill="#f1e05a"/><rect x="337.4" y="0" width="10.1" height="10" fill="#3572A5"/><rect x="347.5" y="0" width="7.3" height="10" fill="#563d7c"/><rect x="354.8" y="0" width="5.2" height="10" fill="#bd93f9"/></g>
+      </g>
+      
+        <circle cx="34" cy="124" r="6" fill="#3178c6"/>
+        <text x="50" y="128" fill="#f8f8f2" font-family="Segoe UI, Arial, sans-serif" font-size="14">TypeScript 77.10%</text>
+      
+        <circle cx="229" cy="124" r="6" fill="#f1e05a"/>
+        <text x="245" y="128" fill="#f8f8f2" font-family="Segoe UI, Arial, sans-serif" font-size="14">JavaScript 16.63%</text>
+      
+        <circle cx="34" cy="158" r="6" fill="#3572A5"/>
+        <text x="50" y="162" fill="#f8f8f2" font-family="Segoe UI, Arial, sans-serif" font-size="14">Python 2.79%</text>
+      
+        <circle cx="229" cy="158" r="6" fill="#563d7c"/>
+        <text x="245" y="162" fill="#f8f8f2" font-family="Segoe UI, Arial, sans-serif" font-size="14">CSS 2.03%</text>
+      
+        <circle cx="34" cy="192" r="6" fill="#bd93f9"/>
+        <text x="50" y="196" fill="#f8f8f2" font-family="Segoe UI, Arial, sans-serif" font-size="14">PLpgSQL 1.45%</text>
+      
+    </svg>
